@@ -1,0 +1,90 @@
+/* Card */
+.top-card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* Assign section */
+.assign-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+/* EMI table */
+.emi-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.emi-table th,
+.emi-table td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.paid {
+  color: green;
+  font-weight: bold;
+}
+
+.pending {
+  color: orange;
+  font-weight: bold;
+}
+
+/* ========================= */
+/* 📱 MOBILE (max 768px) */
+/* ========================= */
+@media (max-width: 768px) {
+
+  .top-card {
+    padding: 12px;
+  }
+
+  /* Assign box vertical */
+  .assign-box {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .assign-box select,
+  .assign-box button {
+    width: 100%;
+  }
+
+  /* Table scroll */
+  .emi-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .emi-table th,
+  .emi-table td {
+    padding: 6px;
+    font-size: 13px;
+  }
+}
+
+/* ========================= */
+/* 📱 SMALL MOBILE (max 480px) */
+/* ========================= */
+@media (max-width: 480px) {
+
+  .top-card h3 {
+    font-size: 16px;
+  }
+
+  .top-card p {
+    font-size: 13px;
+  }
+
+  .emi-table th,
+  .emi-table td {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,11 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6f8;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  overflow-x: hidden;
+}

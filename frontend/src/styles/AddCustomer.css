@@ -1,0 +1,148 @@
+.customer-page {
+  background: #f5f6fa;
+  padding: 20px;
+}
+
+.customer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.customer-header h2 {
+  margin: 0;
+}
+
+.cancel-btn {
+  background: transparent;
+  border: none;
+  color: #555;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.create-btn {
+  background: #ff6b2c;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.customer-form {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* 2 inputs per row */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-grid label {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-grid input,
+.form-grid textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+.form-grid textarea {
+  resize: none;
+  height: 90px;
+}
+
+/* Address full row */
+.full-width {
+  grid-column: span 2;
+}
+
+
+/* ---------- TABLET ---------- */
+@media (max-width: 1024px) {
+  .customer-page {
+    padding: 15px;
+  }
+
+  .customer-form {
+    padding: 15px;
+  }
+
+  .form-grid {
+    gap: 15px;
+  }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 768px) {
+  .customer-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .customer-header h2 {
+    font-size: 18px;
+  }
+
+  .customer-header button {
+    font-size: 14px;
+    padding: 6px 14px;
+  }
+
+  /* ONE INPUT PER ROW */
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Address full width reset */
+  .full-width {
+    grid-column: span 1;
+  }
+}
+
+/* ---------- SMALL MOBILE ---------- */
+@media (max-width: 480px) {
+  .customer-page {
+    padding: 10px;
+  }
+
+  .customer-header {
+    padding: 12px;
+  }
+
+  .customer-form {
+    padding: 12px;
+  }
+
+  .form-grid input,
+  .form-grid textarea {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .create-btn {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .cancel-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
