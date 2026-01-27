@@ -33,7 +33,7 @@ const CreateScheme = () => {
 
     try {
       const response = await fetch(
-        "http://localhost/backend/create_scheme.php",
+        "http://localhost/pcs_chit/backend/create_scheme.php",
         {
           method: "POST",
           headers: {

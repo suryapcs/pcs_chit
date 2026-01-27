@@ -16,9 +16,9 @@ export default function Sidebar() {
         <li><NavLink to="/dashboard">Dashboard</NavLink></li>
         <li><NavLink to="/customers">customers</NavLink></li>
         <li><NavLink to="/schemes">Chit Schemes</NavLink></li>
-        <li><NavLink to="/emi">Chit Schedule</NavLink></li>
+        {/* <li><NavLink to="/emi">Chit Schedule</NavLink></li> */}
         <li><NavLink to="/add_customer">Add Customers</NavLink></li>
-        <li><NavLink to="/settings">Settings</NavLink></li>
+        {/* <li><NavLink to="/settings">Settings</NavLink></li> */}
       </ul>
     </aside>
   );

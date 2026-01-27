@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/Login.css";
-import loginImg from "../assets/Secure Login.png";
-import avatar from "../assets/Avatar.png";
+import loginImg from "../assets/Login.jpeg";
 
 const Login = () => {
   const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -17,7 +17,7 @@ const Login = () => {
     }
 
     try {
-      const response = await fetch("http://localhost/backend/login.php", {
+      const response = await fetch("http://localhost/pcs_chit/backend/login.php", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -25,66 +25,62 @@ const Login = () => {
         body: JSON.stringify({ email, password }),
       });
 
-    //    console.log("Response raw:", response); 
-       const data = await response.json();
-    //   console.log("Response data:", data);
+      const data = await response.json();
 
       if (data.status) {
-        // Store token in localStorage
         localStorage.setItem("token", data.token);
-        localStorage.setItem("email", email); // optional
-        navigate("/dashboard"); // redirect to dashboard
+        navigate("/dashboard");
       } else {
-        setError(data.message);
+        setError(data.message || "Invalid credentials");
       }
     } catch (err) {
       console.error(err);
-      setError("Something went wrong, try again!");
+      setError("Something went wrong!");
     }
   };
 
+  useEffect(() => {
+    if (localStorage.getItem("token")) {
+      navigate("/dashboard", { replace: true });
+    }
+  }, [navigate]);
+
   return (
-    <div className="login-container">
-      {/* LEFT */}
-      <div className="login-left">
-        <img src={loginImg} alt="Login Illustration" />
-      </div>
+    <div className="login-wrapper">
+      <div className="login-card">
+        {/* LEFT */}
+        <div className="login-form">
+          <div className="tabs">
+            <span className="active">Login</span>
+            <span>Sign up</span>
+          </div>
 
-      {/* RIGHT */}
-      <div className="login-right">
-        <div className="avatar">
-          <img src={avatar} alt="User" />
-        </div>
-
-        <h2>WELCOME</h2>
-
-        <div className="input-group">
           <input
             type="text"
-            placeholder="Email"
+            placeholder="Email or phone number"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-        </div>
 
-        <div className="input-group">
           <input
             type="password"
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
+
+          {error && <p className="error-text">{error}</p>}
+
+          <div className="actions">
+            <span className="forgot">Forgot your password?</span>
+            <button onClick={handleLogin}>Login</button>
+          </div>
         </div>
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
-
-        <div className="forgot">
-          <span>Forgot Password?</span>
+        {/* RIGHT */}
+        <div className="login-illustration">
+          <img src={loginImg} alt="Login" />
         </div>
-
-        <button className="login-btn" onClick={handleLogin}>
-          LOGIN
-        </button>
       </div>
     </div>
   );

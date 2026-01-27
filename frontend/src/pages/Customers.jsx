@@ -9,7 +9,7 @@ export default function Customers() {
   const token = localStorage.getItem("token");
 
   useEffect(() => {
-    fetch("http://localhost/backend/customer_list_with_scheme.php", {
+    fetch("http://localhost/pcs_chit/backend/customer_list_with_scheme.php", {
       headers: {
         Authorization: `Bearer ${token}`,
       },

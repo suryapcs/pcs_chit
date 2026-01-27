@@ -20,25 +20,25 @@ useEffect(() => {
 }, [token, navigate]);
 
 useEffect(() => {
-  fetch(`http://localhost/backend/scheme_details.php?id=${id}`, {
+  fetch(`http://localhost/pcs_chit/backend/scheme_list.php?id=${id}`, {
     headers: { Authorization: `Bearer ${token}` },
   })
     .then(res => res.text())
     .then(text => {
-      console.log(text);
+      console.log("RAW:", text);
       const json = JSON.parse(text);
-      if (json.status) {
-        setScheme(json.data);
+
+      if (json.status && json.data.length > 0) {
+        setScheme(json.data[0]); // 🔥 FIX HERE
       }
       setLoading(false);
     });
 }, [id, token]);
 
 
-
   /* ===== LOAD CUSTOMERS ===== */
   useEffect(() => {
-    fetch("http://localhost/backend/customer_list.php", {
+    fetch("http://localhost/pcs_chit/backend/customer_list.php", {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(async (res) => {
@@ -57,29 +57,37 @@ useEffect(() => {
   }
 
 
-  fetch("http://localhost/backend/assign_customer_scheme.php", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify({
-      scheme_id: id,
-      customer_id: selectedCustomer,
-    }),
-  })
-    .then(async (res) => {
-      const text = await res.text();
-      const json = JSON.parse(text);
+ fetch("http://localhost/pcs_chit/backend/assign_customer_scheme.php", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+  },
+  body: JSON.stringify({
+    scheme_id: id,
+    customer_id: selectedCustomer,
+  }),
+})
+.then(async (res) => {
+  const text = await res.text();
+  console.log("ASSIGN RESPONSE:", text);
 
-      if (json.status) {
-        alert("Customer assigned successfully");
-        navigate("/customers");
-      } else {
-        alert(json.message);
-      }
-    })
-    .catch(err => console.error(err));
+  if (!text) throw new Error("Empty response from server");
+
+  const json = JSON.parse(text);
+
+  if (json.status) {
+    alert("Customer assigned successfully");
+    navigate("/customers");
+  } else {
+    alert(json.message);
+  }
+})
+.catch(err => {
+  console.error(err);
+  alert("Server error");
+});
+
 };
 
  if (loading) return <p>Loading...</p>;

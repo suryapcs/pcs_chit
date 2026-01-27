@@ -15,39 +15,70 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 include "db.php";
 include "jwt.php";
 
-/* AUTH */
+/* ===== AUTH ===== */
 $headers = getallheaders();
 $auth = $headers['Authorization'] ?? "";
 
 $token = str_replace("Bearer ", "", $auth);
 $user = verifyJWT($token);
-if (!$user) exit(json_encode(["status"=>false,"message"=>"Invalid token"]));
+if (!$user) {
+    echo json_encode(["status"=>false,"message"=>"Invalid token"]);
+    exit;
+}
 
+/* ===== INPUT ===== */
 $data = json_decode(file_get_contents("php://input"), true);
 
-$scheme_id = $data['scheme_id'];
-$customer_id = $data['customer_id'];
+$scheme_id   = intval($data['scheme_id']);
+$customer_id = intval($data['customer_id']);
 
-/* GET SCHEME DETAILS */
-$scheme = $conn->query("SELECT duration, duration_amount, type FROM schemes WHERE id=$scheme_id")->fetch_assoc();
+/* ===== GET SCHEME ===== */
+$schemeQ = $conn->prepare("
+    SELECT id, chit_amount, duration, duration_amount 
+    FROM schemes WHERE id = ?
+");
+$schemeQ->bind_param("i", $scheme_id);
+$schemeQ->execute();
+$scheme = $schemeQ->get_result()->fetch_assoc();
 
-/* INSERT CUSTOMER SCHEME */
-$stmt = $conn->prepare("INSERT INTO customer_schemes (scheme_id, customer_id, start_date) VALUES (?, ?, CURDATE())");
-$stmt->bind_param("ii", $scheme_id, $customer_id);
-$stmt->execute();
+if (!$scheme) {
+    echo json_encode(["status"=>false,"message"=>"Scheme not found"]);
+    exit;
+}
+
+/* ===== INSERT CUSTOMER SCHEME ===== */
+$stmt = $conn->prepare("
+    INSERT INTO customer_schemes
+    (customer_id, scheme_id, chit_id, chit_amount, duration, emi_amount, start_date)
+    VALUES (?, ?, ?, ?, ?, ?, CURDATE())
+");
+
+$stmt->bind_param(
+    "iiidid",
+    $customer_id,
+    $scheme_id,
+    $scheme['id'],
+    $scheme['chit_amount'],
+    $scheme['duration'],
+    $scheme['duration_amount']
+);
+
+if (!$stmt->execute()) {
+    echo json_encode([
+        "status"=>false,
+        "message"=>"Insert failed",
+        "error"=>$stmt->error
+    ]);
+    exit;
+}
 
 $cs_id = $stmt->insert_id;
 
-/* GENERATE EMI BASED ON SCHEME TYPE */
+/* ===== EMI GENERATION ===== */
 $start_date = date('Y-m-d');
+
 for ($i = 1; $i <= $scheme['duration']; $i++) {
-    if ($scheme['type'] === 'daily') {
-        $emi_date = date('Y-m-d', strtotime("+$i day", strtotime($start_date)));
-    } elseif ($scheme['type'] === 'weekly') {
-        $emi_date = date('Y-m-d', strtotime("+$i week", strtotime($start_date)));
-    } else { // monthly by default
-        $emi_date = date('Y-m-d', strtotime("+$i month", strtotime($start_date)));
-    }
+    $emi_date = date('Y-m-d', strtotime("+$i day", strtotime($start_date)));
 
     $conn->query("
         INSERT INTO emi_schedule
@@ -56,8 +87,9 @@ for ($i = 1; $i <= $scheme['duration']; $i++) {
     ");
 }
 
+/* ===== SUCCESS ===== */
 echo json_encode([
     "status" => true,
+    "message" => "Customer assigned successfully",
     "customer_scheme_id" => $cs_id
 ]);
-?>

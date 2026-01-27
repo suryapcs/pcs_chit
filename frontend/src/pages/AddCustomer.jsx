@@ -27,7 +27,7 @@ const AddCustomer = () => {
 
     try {
       const response = await fetch(
-        "http://localhost/backend/add_customer.php",
+        "http://localhost/pcs_chit/backend/add_customer.php",
         {
           method: "POST",
           headers: {

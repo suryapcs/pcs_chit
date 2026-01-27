@@ -10,7 +10,7 @@ export default function Dashboard() {
  useEffect(() => {
   const token = localStorage.getItem("token");
 
-  fetch("http://localhost/backend/scheme_list.php", {
+  fetch("http://localhost/pcs_chit/backend/scheme_list.php", {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
